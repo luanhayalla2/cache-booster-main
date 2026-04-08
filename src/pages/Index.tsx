@@ -77,26 +77,26 @@ export default function Index() {
   return (
     <div className="min-h-screen bg-background">
       {/* Header */}
-      <header className="border-b border-border/50 gradient-hero">
-        <div className="container mx-auto px-4 py-6">
+      <header className="sticky top-0 z-50 border-b border-white/10 bg-background/60 backdrop-blur-xl shadow-lg">
+        <div className="container mx-auto px-4 py-4">
           <div className="flex items-center justify-between">
-            <div className="flex items-center gap-3">
-              <div className="p-2.5 rounded-xl bg-primary/10 glow-green">
+            <div className="flex items-center gap-4">
+              <div className="p-3 rounded-2xl bg-primary/20 glow-green border border-primary/30">
                 <Database className="h-6 w-6 text-primary" />
               </div>
               <div>
-                <h1 className="text-xl font-bold text-foreground">Redis Cache Dashboard</h1>
-                <p className="text-xs text-muted-foreground">Cadastro de Produtos · Cache-Aside Pattern</p>
+                <h1 className="text-2xl font-bold tracking-tight text-gradient dropdown-title">ProductCache Booster</h1>
+                <p className="text-sm text-muted-foreground font-medium">Enterprise Performance Dashboard</p>
               </div>
             </div>
-            <div className="flex items-center gap-3">
-              <div className="flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-secondary/50 text-xs">
-                <span className="h-2 w-2 rounded-full bg-cache-hit animate-pulse" />
-                <span className="text-muted-foreground">Redis Conectado</span>
+            <div className="flex items-center gap-4">
+              <div className="flex items-center gap-2 px-4 py-2 rounded-full glass-panel text-sm font-medium border border-cache-hit/20 bg-cache-hit/10">
+                <span className="h-2 w-2 rounded-full bg-cache-hit glow-blue animate-pulse" />
+                <span className="text-cache-hit">Redis Live</span>
               </div>
-              <div className="flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-secondary/50 text-xs">
-                <User className="h-3.5 w-3.5 text-muted-foreground" />
-                <span className="text-muted-foreground">{user?.nome}</span>
+              <div className="flex items-center gap-2 px-4 py-2 rounded-full glass-panel text-sm border border-white/5">
+                <User className="h-4 w-4 text-primary" />
+                <span className="text-white/90">{user?.nome}</span>
               </div>
               <Button variant="outline" size="sm" onClick={logout} className="border-border/50 text-muted-foreground hover:text-cache-miss hover:border-cache-miss/30">
                 <LogOut className="h-3.5 w-3.5 mr-1" />
@@ -138,16 +138,23 @@ export default function Index() {
         {/* Add Product Form */}
         <AddProductForm onAdded={() => setRefreshKey((k) => k + 1)} />
 
+        {/* Content wrapping in glass container could be nice, or just main bg */}
         {/* Products */}
-        <div>
-          <h2 className="text-sm font-medium text-muted-foreground uppercase tracking-wider mb-3">
-            Produtos ({produtos.length})
-          </h2>
+        <div className="glass-panel rounded-2xl p-6 border border-white/5">
+          <div className="flex items-center justify-between mb-4">
+            <h2 className="text-lg font-semibold text-white/90 flex items-center gap-2">
+              <Database className="h-5 w-5 text-primary" />
+              Produtos em Banco
+            </h2>
+            <span className="px-3 py-1 rounded-full bg-primary/20 text-primary text-xs font-bold border border-primary/30">
+              {produtos.length} Registros
+            </span>
+          </div>
           <ProductGrid key={refreshKey} produtos={produtos} onSelect={(pid) => { setId(pid); handleBuscar(pid); }} loading={loading} />
         </div>
 
         {/* Chart + Log */}
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
           <PerformanceChart logs={logs} />
           <CacheLog logs={logs} />
         </div>
